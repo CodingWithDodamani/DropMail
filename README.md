@@ -444,7 +444,7 @@ git push origin feature/amazing-feature
 ```
 MIT License
 
-Copyright (c) 2024 Hallu Dodamani
+Copyright (c) 2025 Hallu Dodamani
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -490,10 +490,10 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 
 ### *"Drop it when you're done"*
 
-[![Star](https://img.shields.io/github/stars/yourusername/dropmail?style=social)](https://github.com/yourusername/dropmail)
+[![Star](https://img.shields.io/github/stars/CodingWithDodamani/DropMail?style=social)](https://github.com/CodingWithDodamani/DropMail)
 
 **Made with ❤️ by Hallu Dodamani**
 
-© 2024 Hallu Dodamani. All Rights Reserved.
+© 2025 Hallu Dodamani. All Rights Reserved.
 
 </div>

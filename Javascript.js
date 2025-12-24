@@ -6,7 +6,7 @@
  * 
  * @description Modern temporary email application with liquid glass UI
  * @author Hallu Dodamani
- * @copyright © 2024 Hallu Dodamani. All Rights Reserved.
+ * @copyright © 2025 Hallu Dodamani. All Rights Reserved.
  * @version 1.0.0
  * @license MIT
  * 
