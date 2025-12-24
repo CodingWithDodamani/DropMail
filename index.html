@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+    ============================================
+    DropMail - Temporary Email Generator
+    "Drop it when you're done"
+    Created by: Hallu Dodamani
+    Copyright © 2024 Hallu Dodamani
+    All Rights Reserved
+    ============================================
+-->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="description"
+        content="DropMail - Drop it when you're done. Modern disposable email service by Hallu Dodamani. Generate instant temporary emails for privacy protection.">
+    <meta name="author" content="Hallu Dodamani">
+    <meta name="creator" content="Hallu Dodamani">
+    <meta name="copyright" content="© 2024 Hallu Dodamani. All Rights Reserved.">
+    <meta name="keywords"
+        content="DropMail, temporary email, disposable email, temp mail, privacy, drop mail, Hallu Dodamani">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="DropMail">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourusername.github.io/dropmail/">
+    <meta property="og:title" content="DropMail - Drop it when you're done">
+    <meta property="og:description"
+        content="Modern disposable email service. Generate instant temporary emails for privacy protection. No signup required!">
+    <meta property="og:image" content="https://yourusername.github.io/dropmail/favicon.png">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:site_name" content="DropMail">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:url" content="https://yourusername.github.io/dropmail/">
+    <meta name="twitter:title" content="DropMail - Drop it when you're done">
+    <meta name="twitter:description"
+        content="Modern disposable email service. Generate instant temporary emails for privacy protection.">
+    <meta name="twitter:image" content="https://yourusername.github.io/dropmail/favicon.png">
+    <meta name="twitter:creator" content="@HalluDodamani">
+
+    <title>DropMail - Drop it when you're done | By Hallu Dodamani</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+
+    <!-- Inline SVG Favicon (Fallback) -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' style='stop-color:%236366f1'/><stop offset='100%25' style='stop-color:%2322d3ee'/></linearGradient></defs><rect width='100' height='100' rx='20' fill='url(%23g)'/><path d='M20 35 L50 55 L80 35 M20 35 L20 70 L80 70 L80 35' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/><path d='M50 55 L50 75 L60 65' stroke='white' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- === INTERACTIVE PARTICLE BACKGROUND === -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- === PARTICLE COLOR TOGGLE (Optional) === -->
+    <button type="button" id="colors-btn" class="particle-color-btn" title="Change particle colors">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 2a10 10 0 0 1 0 20" />
+        </svg>
+    </button>
+
+    <!-- === SPLASH SCREEN === -->
+    <div id="splash" class="splash-screen">
+        <div class="splash-content">
+            <div class="splash-icon">
+                <div class="splash-icon-inner">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path
+                            d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                    </svg>
+                </div>
+            </div>
+            <h1 class="splash-title">DropMail</h1>
+            <p class="splash-subtitle">Drop it when you're done</p>
+            <div class="splash-loader">
+                <div class="splash-loader-bar"></div>
+            </div>
+            <p id="splash-status" class="splash-status">Initializing...</p>
+        </div>
+    </div>
+
+    <!-- === MAIN APP === -->
+    <div id="app" class="app hidden">
+
+        <!-- === NAVIGATION === -->
+        <nav class="navbar">
+            <div class="navbar-container">
+                <a href="#" class="navbar-brand">
+                    <div class="brand-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                        </svg>
+                    </div>
+                    <span class="brand-text">DropMail</span>
+                </a>
+                <div class="navbar-actions">
+                    <button id="theme-btn" class="btn-icon" aria-label="Toggle theme">
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5" />
+                            <path
+                                d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                        </svg>
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- === HERO SECTION === -->
+        <header class="hero-section">
+            <div class="container">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    <span>Secure & Private</span>
+                </div>
+                <h1 class="hero-title">Drop it when<br><span class="gradient-text">you're done</span></h1>
+                <p class="hero-description">Generate instant disposable email addresses. Use them anywhere, then drop
+                    them forever.</p>
+            </div>
+        </header>
+
+        <!-- === MAIN CONTENT === -->
+        <main class="main-content">
+            <div class="container">
+
+                <!-- === EMAIL GENERATOR CARD === -->
+                <section class="glass-card email-generator-card">
+                    <div class="card-glow"></div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <div class="card-header-text">
+                                <h2 class="card-title">Your Temporary Email</h2>
+                                <div class="status-indicator active">
+                                    <span class="status-dot"></span>
+                                    <span>Active</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="email-display-wrapper">
+                            <div class="email-display">
+                                <input type="text" id="email-display" class="email-input" value="generating..."
+                                    readonly>
+                                <button id="copy-btn" class="btn-copy" title="Copy to clipboard">
+                                    <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" />
+                                        <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                                    </svg>
+                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Timer Section -->
+                        <div class="timer-section">
+                            <div class="timer-ring">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="timer-bg" cx="50" cy="50" r="45" />
+                                    <circle id="timer-progress" class="timer-progress" cx="50" cy="50" r="45" />
+                                </svg>
+                                <div class="timer-content">
+                                    <span id="timer-display" class="timer-value">10:00</span>
+                                    <span class="timer-label">remaining</span>
+                                </div>
+                            </div>
+                            <button id="extend-btn" class="btn-extend">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 6v6l4 2" />
+                                    <circle cx="12" cy="12" r="10" />
+                                </svg>
+                                <span>Add 10 min</span>
+                            </button>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="action-buttons">
+                            <button id="new-email-btn" class="btn-primary">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 5v14M5 12h14" />
+                                </svg>
+                                <span>New Email</span>
+                            </button>
+                            <button id="delete-email-btn" class="btn-secondary">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                                <span>Delete</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- === INBOX SECTION === -->
+                <section class="glass-card inbox-card">
+                    <div class="card-content">
+                        <div class="inbox-header">
+                            <div class="inbox-title-group">
+                                <h2 class="card-title">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path
+                                            d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z" />
+                                        <polyline points="22,6 12,13 2,6" />
+                                    </svg>
+                                    Inbox
+                                </h2>
+                                <span id="inbox-count" class="inbox-badge">0</span>
+                            </div>
+                            <button id="refresh-btn" class="btn-icon-sm" title="Refresh inbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M23 4v6h-6M1 20v-6h6" />
+                                    <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div id="inbox-content" class="inbox-list">
+                            <!-- Emails will be inserted here -->
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- === FOOTER === -->
+        <footer class="app-footer">
+            <p class="footer-text">
+                Made with ❤️ by <strong>Hallu Dodamani</strong>
+            </p>
+            <p class="footer-copyright">
+                © 2024 Hallu Dodamani. All Rights Reserved.
+            </p>
+        </footer>
+
+        <!-- === FLOATING ACTION BUTTON === -->
+        <button id="fab-btn" class="fab" title="Generate new email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M12 5v14M5 12h14" />
+            </svg>
+        </button>
+
+    </div>
+
+    <!-- === EMAIL MODAL === -->
+    <div id="email-modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-container">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h3 class="modal-title">Email Details</h3>
+                    <button id="modal-close-btn" class="btn-icon-sm" title="Close">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 6L6 18M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                <div id="modal-body" class="modal-body">
+                    <!-- Email content will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- === TOAST CONTAINER === -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Particle Background Script -->
+    <script type="module">
+        import AttractionCursor from "https://cdn.jsdelivr.net/npm/threejs-components@0.0.26/build/cursors/attraction1.min.js";
+
+        // Initialize particle background
+        const particleApp = AttractionCursor(document.getElementById('particle-canvas'), {
+            particles: {
+                attractionIntensity: 0.75,
+                size: 1.5,
+            },
+        });
+
+        // Color randomizer button
+        const colorBtn = document.getElementById('colors-btn');
+        if (colorBtn) {
+            colorBtn.addEventListener('click', () => {
+                particleApp.particles.light1.color.set(Math.random() * 0xffffff);
+                particleApp.particles.light2.color.set(Math.random() * 0xffffff);
+            });
+        }
+    </script>
+
+    <!-- Main App JavaScript -->
+    <script src="Javascript.js"></script>
+
+</body>
+
+</html>
